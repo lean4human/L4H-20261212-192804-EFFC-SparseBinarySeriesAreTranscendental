@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192804-EFFC-SparseBinarySeriesAreTranscendental",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $1\\le a_1<a_2<\\cdots$ be integers such that $\\limsup_{n\\to\\infty} a_n/n=+\\infty$. Must the real number\n\n$$\\sum_{n=1}^{\\infty}\\frac{1}{2^{a_n}}$$\n\nbe transcendental over $\\mathbb{Q}$?",
+          "title": "Transcendence of sparse binary series in Erdős Problem 247",
+          "value": "The formal statement fixes the precise growth assumption and allows a proof or a counterexample for the full class of sequences in the question."
+        },
+        "zh": {
+          "statement": "设 $1\\le a_1<a_2<\\cdots$ 为整数序列，且 $\\limsup_{n\\to\\infty} a_n/n=+\\infty$。实数\n\n$$\\sum_{n=1}^{\\infty}\\frac{1}{2^{a_n}}$$\n\n是否必为 $\\mathbb{Q}$ 上的超越数？",
+          "title": "Erdős 第 247 题：稀疏二进制级数的超越性",
+          "value": "形式化精确刻画指数序列的增长条件，可用证明或反例回答原问所涉及的全部序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 7, Irrationality and Transcendence, printed page 61, PDF page 57, the paragraph beginning “It has been known for some time”.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham recorded the upper-limit question in 1980. Erdős proved transcendence under additional growth assumptions. Bailey, Borwein, Crandall and Pomerance gave a lower bound on the number of ones in binary expansions of algebraic irrational numbers, yielding transcendence under the stronger growth condition stated in the 1980 book.",
+        "revision": "37c9ae15a8142e73c0aab2c7aacd09c07abef664",
+        "sha256": "de35e431e5a2a8cf57330a934f5009e7f97327098643dd71c2ca936bdae7457a"
+      },
+      "state": "preparing",
+      "target_digest": "29b982e65a51787d8e5b06e29c4b02d38077fbb0c22cfbb474dfc0adc04f817b"
+    }
+  }
 }
