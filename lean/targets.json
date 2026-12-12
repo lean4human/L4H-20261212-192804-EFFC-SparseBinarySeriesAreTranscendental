@@ -24,6 +24,30 @@
           "value": "形式化精确刻画指数序列的增长条件，可用证明或反例回答原问所涉及的全部序列。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean 的首项分母是一。允许正指数位置有长段连续取值，也允许比值只有部分下标很大。所有正指数都出现的序列，其比值恒为一，因而落在假设之外。",
+        "correspondence": {
+          "conclusion": "对每条满足假设的序列，题目询问所定义的实数是否在有理数域上超越。",
+          "correspondence": "将原稿第一个指数对应到 Lean 的零号项。分母使用 Lean 下标的后继，级数和则遍历所有 Lean 下标，因而每项的分母和指数分别对应原稿的序号和指数。",
+          "definitions": "序列取正整数值，实数级数的第几项由该位置的指数决定。每一项是二的相应幂的倒数。",
+          "hypotheses": "原稿从一开始编号，Lean 从零开始编号。首项为正，序列严格递增，每个实数界在任意远的尾部都可以被比值严格超过。",
+          "reviewer": "site-review-MwutV4xZ1UN5y1ML8RliyipSNn8UbHDN_rcSAIKddJg",
+          "scope": "一九八八年的重述采用比值趋于无穷的条件。冻结目标保留一九八〇年提出的较广序列范围，也保留排除所有代数值的结论。",
+          "source_statement": "Erdős 与 Graham 的一九八〇年专著第七节印刷第六十一页先给出更强增长条件下的超越性，再提出比值具有无穷上极限是否已足够。Erdős 问题集第 247 题采用这一上极限条件。"
+        },
+        "dependencies": "首项为正和严格递增使每个指数至少等于对应的正整数下标，几何级数从而保证收敛。Lean 目标使用 Mathlib 的自然数、实数、无穷和及超越性定义。",
+        "domains": "序列的下标和指数为自然数，正性由首项条件与严格递增推出。比值与级数取实数值，超越性以有理数为基域。",
+        "evidence": {
+          "audit_sha256": "ae076d723b90d58e386728536b712dc2c266dd7b42d08c6d9e0375d04d694c7a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "42ad96ed12d1f5f103f59849169ccf0d7465ed86da0fae71084dd60d7fa7e95d"
+        },
+        "nonvacuity": "取指数为正整数下标的平方即可满足原假设。该例的指数除以下标平方恒为一，说明任意幂次的超增长是更强的条件。",
+        "preparer": "site-publication-a95dfd517bf5f1148a1bca8bbd122d51bba348fe",
+        "reviewer": "site-review-MwutV4xZ1UN5y1ML8RliyipSNn8UbHDN_rcSAIKddJg",
+        "source_sha256": "83bab1ca37b4598895a178f166c960f03c4be7a2ef8978113995f14527321156",
+        "target_digest": "29b982e65a51787d8e5b06e29c4b02d38077fbb0c22cfbb474dfc0adc04f817b"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "a95dfd517bf5f1148a1bca8bbd122d51bba348fe",
         "sha256": "83bab1ca37b4598895a178f166c960f03c4be7a2ef8978113995f14527321156"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "29b982e65a51787d8e5b06e29c4b02d38077fbb0c22cfbb474dfc0adc04f817b"
     }
   }

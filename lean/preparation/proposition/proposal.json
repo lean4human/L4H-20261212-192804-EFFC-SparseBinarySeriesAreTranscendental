@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $1\\le a_1<a_2<\\cdots$ be integers",
+      "id": "positive_increasing_sequence",
+      "lean_fragment": "∀ a : ℕ → ℕ,\n  0 < a 0 →\n  StrictMono a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\limsup_{n\\to\\infty} a_n/n=+\\infty$",
+      "id": "infinite_upper_limit",
+      "lean_fragment": "(∀ (C : ℝ) (N : ℕ), ∃ n : ℕ, N ≤ n ∧ C < (a n : ℝ) / (n.succ : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n=1}^{\\infty}\\frac{1}{2^{a_n}}$$",
+      "id": "binary_series",
+      "lean_fragment": "(∑' n : ℕ, (1 : ℝ) / (2 : ℝ) ^ a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be transcendental over $\\mathbb{Q}$?",
+      "id": "transcendence",
+      "lean_fragment": "Transcendental ℚ (∑' n : ℕ, (1 : ℝ) / (2 : ℝ) ^ a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a95dfd517bf5f1148a1bca8bbd122d51bba348fe",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the question for every strictly increasing sequence of positive integers, with the upper-limit condition stated as a bound that is exceeded arbitrarily far out. A proof would establish transcendence for the entire class. A counterexample would exhibit an algebraic irrational value from a sequence in that class.",
+      "credit": "Paul Erdős and Ronald Graham recorded the upper-limit question on page 61 of their 1980 book. Erdős obtained transcendence under additional growth assumptions. Bailey, Borwein, Crandall and Pomerance proved a lower bound on the number of ones in an algebraic irrational binary expansion in 2004. Adamczewski and Faverjon gave an effective bound in 2012.",
+      "motivation": "A strictly increasing sequence specifies the positions of the ones in a binary expansion. The upper-limit condition forces arbitrarily long strings of zeros, which rules out eventual periodicity and proves irrationality. Erdős Problem 247 asks whether this sparsity also rules out every algebraic irrational value.",
+      "statement": "Let $1\\le a_1<a_2<\\cdots$ be integers such that $\\limsup_{n\\to\\infty} a_n/n=+\\infty$. Must the real number\n\n$$\\sum_{n=1}^{\\infty}\\frac{1}{2^{a_n}}$$\n\nbe transcendental over $\\mathbb{Q}$?",
+      "title": "Transcendence of sparse binary series in Erdős Problem 247"
+    },
+    "zh": {
+      "contribution": "Lean 命题覆盖所有严格递增的正整数序列，并将上极限条件写成每个上界在任意远处仍会被超过。证明将确立整个序列类的超越性，反例则须给出这类序列产生的代数无理数。",
+      "credit": "Paul Erdős 与 Ronald Graham 在一九八〇年专著第六十一页记载了上极限问题。Erdős 在额外增长条件下得到了超越性。Bailey、Borwein、Crandall 和 Pomerance 于二〇〇四年证明了代数无理数二进制展开中一的个数下界，Adamczewski 与 Faverjon 于二〇一二年给出了有效下界。",
+      "motivation": "严格递增的指数序列给出二进制小数中所有一的位置。比值的无穷上极限迫使展开出现任意长的零段，从而排除最终周期并证明无理性。Erdős 第 247 题问，这一稀疏性是否也能排除所有代数无理数。",
+      "statement": "设 $1\\le a_1<a_2<\\cdots$ 为整数序列，且 $\\limsup_{n\\to\\infty} a_n/n=+\\infty$。实数\n\n$$\\sum_{n=1}^{\\infty}\\frac{1}{2^{a_n}}$$\n\n是否必为 $\\mathbb{Q}$ 上的超越数？",
+      "title": "Erdős 第 247 题：稀疏二进制级数的超越性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192804-EFFC-SparseBinarySeriesAreTranscendental",
+  "review_scope": {
+    "boundary_cases": "Lean 的首项分母是一。允许正指数位置有长段连续取值，也允许比值只有部分下标很大。所有正指数都出现的序列，其比值恒为一，因而落在假设之外。",
+    "correspondence": {
+      "conclusion": "对每条满足假设的序列，题目询问所定义的实数是否在有理数域上超越。",
+      "correspondence": "将原稿第一个指数对应到 Lean 的零号项。分母使用 Lean 下标的后继，级数和则遍历所有 Lean 下标，因而每项的分母和指数分别对应原稿的序号和指数。",
+      "definitions": "序列取正整数值，实数级数的第几项由该位置的指数决定。每一项是二的相应幂的倒数。",
+      "hypotheses": "原稿从一开始编号，Lean 从零开始编号。首项为正，序列严格递增，每个实数界在任意远的尾部都可以被比值严格超过。",
+      "reviewer": "site-review-MwutV4xZ1UN5y1ML8RliyipSNn8UbHDN_rcSAIKddJg",
+      "scope": "一九八八年的重述采用比值趋于无穷的条件。冻结目标保留一九八〇年提出的较广序列范围，也保留排除所有代数值的结论。",
+      "source_statement": "Erdős 与 Graham 的一九八〇年专著第七节印刷第六十一页先给出更强增长条件下的超越性，再提出比值具有无穷上极限是否已足够。Erdős 问题集第 247 题采用这一上极限条件。"
+    },
+    "dependencies": "首项为正和严格递增使每个指数至少等于对应的正整数下标，几何级数从而保证收敛。Lean 目标使用 Mathlib 的自然数、实数、无穷和及超越性定义。",
+    "domains": "序列的下标和指数为自然数，正性由首项条件与严格递增推出。比值与级数取实数值，超越性以有理数为基域。",
+    "nonvacuity": "取指数为正整数下标的平方即可满足原假设。该例的指数除以下标平方恒为一，说明任意幂次的超增长是更强的条件。",
+    "preparer": "site-publication-a95dfd517bf5f1148a1bca8bbd122d51bba348fe",
+    "reviewer": "site-review-MwutV4xZ1UN5y1ML8RliyipSNn8UbHDN_rcSAIKddJg",
+    "source_sha256": "83bab1ca37b4598895a178f166c960f03c4be7a2ef8978113995f14527321156",
+    "target_digest": "29b982e65a51787d8e5b06e29c4b02d38077fbb0c22cfbb474dfc0adc04f817b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 7, Irrationality and Transcendence, printed page 61, PDF page 57, the paragraph beginning “It has been known for some time”.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham recorded the upper-limit question in 1980. Erdős proved transcendence under additional growth assumptions. Bailey, Borwein, Crandall and Pomerance gave a lower bound on the number of ones in binary expansions of algebraic irrational numbers, yielding transcendence under the stronger growth condition stated in the 1980 book.",
+    "revision": "a95dfd517bf5f1148a1bca8bbd122d51bba348fe",
+    "sha256": "83bab1ca37b4598895a178f166c960f03c4be7a2ef8978113995f14527321156"
+  },
+  "source_digest": "83bab1ca37b4598895a178f166c960f03c4be7a2ef8978113995f14527321156",
+  "sources": {
+    "README.md": {
+      "sha256": "83bab1ca37b4598895a178f166c960f03c4be7a2ef8978113995f14527321156"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ a : ℕ → ℕ,\n  0 < a 0 →\n  StrictMono a →\n  (∀ (C : ℝ) (N : ℕ), ∃ n : ℕ, N ≤ n ∧ C < (a n : ℝ) / (n.succ : ℝ)) →\n  Transcendental ℚ (∑' n : ℕ, (1 : ℝ) / (2 : ℝ) ^ a n)\n)\n",
+    "state": "preparing",
+    "target_digest": "29b982e65a51787d8e5b06e29c4b02d38077fbb0c22cfbb474dfc0adc04f817b"
+  },
+  "target_id": "proposition"
+}
