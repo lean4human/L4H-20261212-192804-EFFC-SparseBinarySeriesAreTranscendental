@@ -32,8 +32,8 @@
         "locator": "Section 7, Irrationality and Transcendence, printed page 61, PDF page 57, the paragraph beginning “It has been known for some time”.",
         "path": "README.md",
         "prior_credit": "Erdős and Graham recorded the upper-limit question in 1980. Erdős proved transcendence under additional growth assumptions. Bailey, Borwein, Crandall and Pomerance gave a lower bound on the number of ones in binary expansions of algebraic irrational numbers, yielding transcendence under the stronger growth condition stated in the 1980 book.",
-        "revision": "37c9ae15a8142e73c0aab2c7aacd09c07abef664",
-        "sha256": "de35e431e5a2a8cf57330a934f5009e7f97327098643dd71c2ca936bdae7457a"
+        "revision": "a95dfd517bf5f1148a1bca8bbd122d51bba348fe",
+        "sha256": "83bab1ca37b4598895a178f166c960f03c4be7a2ef8978113995f14527321156"
       },
       "state": "preparing",
       "target_digest": "29b982e65a51787d8e5b06e29c4b02d38077fbb0c22cfbb474dfc0adc04f817b"
